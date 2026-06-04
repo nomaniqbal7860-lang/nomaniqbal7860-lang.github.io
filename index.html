@@ -3,194 +3,439 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hosting Guide</title>
+<title>Sir Noman Iqbal Notes</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--g1:#0d6e3f;--g2:#15a361;--gold:#e6a817;--bg:#f2f7f5;--white:#fff;--text:#1a1a1a;--gray:#555;--radius:12px;}
-body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);padding:16px;max-width:760px;margin:auto;}
+:root{
+  --g1:#0d6e3f;--g2:#15a361;--gold:#e6a817;
+  --bg:#f2f7f5;--white:#fff;--text:#1a1a1a;--gray:#666;
+  --shadow:0 2px 12px rgba(0,0,0,0.09);
+  --radius:12px;
+}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;}
 
-h1{font-size:1.2rem;font-weight:800;color:var(--g1);margin-bottom:4px;}
-.subtitle{font-size:0.82rem;color:var(--gray);margin-bottom:22px;}
+/* NAV */
+header{background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 100%);color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 3px 12px rgba(0,0,0,0.18);}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-icon{width:46px;height:46px;background:rgba(255,255,255,0.18);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+.brand-text h1{font-size:1.1rem;font-weight:800;letter-spacing:0.2px;}
+.brand-text p{font-size:0.72rem;opacity:0.85;margin-top:1px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.badge-free{background:var(--gold);color:#3d2200;padding:4px 12px;border-radius:20px;font-size:0.72rem;font-weight:800;}
+.admin-toggle{background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.4);color:#fff;padding:5px 13px;border-radius:8px;font-size:0.78rem;cursor:pointer;font-weight:600;}
+.admin-toggle:hover{background:rgba(255,255,255,0.25);}
 
-.step-card{background:var(--white);border-radius:var(--radius);padding:18px 18px 16px;margin-bottom:14px;border-left:4px solid var(--g2);box-shadow:0 2px 10px rgba(0,0,0,0.07);}
-.step-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
-.step-num{background:var(--g1);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.88rem;flex-shrink:0;}
-.step-title{font-size:0.97rem;font-weight:800;color:var(--g1);}
-.step-body{font-size:0.85rem;color:var(--gray);line-height:1.7;}
-.step-body b{color:var(--text);}
+/* AD TOP */
+.ad-strip{background:#fffbe6;border-bottom:1.5px dashed var(--gold);text-align:center;padding:9px;font-size:0.78rem;color:#999;}
+.ad-strip b{color:var(--gold);}
 
-.code-box{background:#1e2a22;color:#7fffb0;font-family:monospace;font-size:0.82rem;padding:10px 14px;border-radius:8px;margin:10px 0;word-break:break-all;line-height:1.6;}
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:28px 18px 32px;text-align:center;}
+.hero h2{font-size:1.5rem;font-weight:800;margin-bottom:6px;}
+.hero p{font-size:0.88rem;opacity:0.9;max-width:480px;margin:auto;}
+.hero-stats{display:flex;justify-content:center;gap:28px;margin-top:18px;}
+.hstat{text-align:center;}
+.hstat .num{font-size:1.5rem;font-weight:800;color:var(--gold);}
+.hstat .lbl{font-size:0.72rem;opacity:0.85;}
 
-.tip{background:#fffbe6;border:1.5px solid var(--gold);border-radius:8px;padding:10px 13px;font-size:0.8rem;color:#7a5200;margin-top:10px;}
-.tip b{color:#5a3b00;}
+/* CLASS TABS */
+.tabs-wrap{max-width:1100px;margin:22px auto 0;padding:0 16px;}
+.tabs{display:flex;gap:10px;}
+.tab{flex:1;padding:11px;border:2px solid var(--g2);background:var(--white);color:var(--g1);border-radius:10px;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.tab.active,.tab:hover{background:var(--g1);color:#fff;border-color:var(--g1);}
 
-.img-placeholder{background:#eef7f2;border:1.5px dashed var(--g2);border-radius:8px;padding:14px;text-align:center;font-size:0.78rem;color:var(--g2);margin:10px 0;}
+/* SUBJECTS */
+.section-head{max-width:1100px;margin:18px auto 10px;padding:0 16px;font-size:0.95rem;font-weight:700;color:var(--g1);}
+.subjects-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:0 16px;}
+.scard{background:var(--white);border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:all .2s;border:2px solid transparent;}
+.scard:hover,.scard.active{border-color:var(--g2);transform:translateY(-3px);box-shadow:0 6px 18px rgba(21,163,97,0.14);}
+.scard .icon{font-size:2rem;margin-bottom:7px;}
+.scard .sname{font-size:0.82rem;font-weight:700;}
+.scard .scount{font-size:0.68rem;color:var(--gray);margin-top:2px;}
 
-.badge{display:inline-block;background:var(--g2);color:#fff;font-size:0.7rem;font-weight:700;padding:2px 9px;border-radius:20px;margin-left:6px;vertical-align:middle;}
-.badge.gold{background:var(--gold);color:#3d2200;}
+/* AD MID */
+.ad-mid{max-width:1100px;margin:18px auto;padding:0 16px;}
+.ad-box{background:#fffbe6;border:1.5px dashed var(--gold);border-radius:10px;padding:16px;text-align:center;color:#bbb;font-size:0.78rem;}
 
-.section-sep{font-size:0.78rem;font-weight:800;color:var(--g1);margin:22px 0 10px;letter-spacing:0.5px;text-transform:uppercase;}
+/* CHAPTERS */
+.chap-panel{max-width:1100px;margin:20px auto;padding:0 16px;display:none;}
+.chap-panel.show{display:block;}
+.chap-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.back-btn{background:none;border:1.5px solid var(--g1);color:var(--g1);border-radius:8px;padding:5px 14px;cursor:pointer;font-size:0.82rem;font-weight:600;}
+.chap-title{font-size:1rem;font-weight:800;color:var(--g1);}
+.chap-list{display:flex;flex-direction:column;gap:10px;}
+.chap-item{background:var(--white);border-radius:12px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);}
+.chap-info h3{font-size:0.88rem;font-weight:700;}
+.chap-info p{font-size:0.7rem;color:var(--gray);margin-top:2px;}
+.dl-btn{background:var(--g2);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:0.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+.dl-btn:hover{background:var(--g1);}
+.soon{background:#f0f0f0;color:#bbb;border:none;border-radius:8px;padding:7px 12px;font-size:0.73rem;}
 
-.earnings-card{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:var(--radius);padding:18px;margin-bottom:14px;}
-.earnings-card h2{font-size:1rem;margin-bottom:12px;}
-.earn-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.12);border-radius:8px;padding:8px 12px;margin-bottom:7px;font-size:0.83rem;}
-.earn-row .amount{font-weight:800;color:var(--gold);}
+/* FOOTER */
+footer{background:var(--g1);color:#fff;text-align:center;padding:20px 16px;margin-top:40px;}
+footer p{font-size:0.8rem;opacity:0.85;}
+footer a{color:var(--gold);}
 
-.final-box{background:var(--g1);color:#fff;border-radius:var(--radius);padding:18px;text-align:center;margin-top:18px;}
-.final-box h2{font-size:1rem;margin-bottom:6px;}
-.final-box p{font-size:0.8rem;opacity:0.85;}
-.final-box a{color:var(--gold);font-weight:700;}
+/* ===== ADMIN PANEL ===== */
+.admin-panel{display:none;max-width:860px;margin:24px auto;padding:0 16px;}
+.admin-panel.show{display:block;}
+.ap-card{background:var(--white);border-radius:16px;box-shadow:var(--shadow);padding:24px;}
+.ap-title{font-size:1.1rem;font-weight:800;color:var(--g1);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.form-row{margin-bottom:14px;}
+.form-row label{display:block;font-size:0.8rem;font-weight:700;color:var(--gray);margin-bottom:5px;}
+.form-row select,.form-row input,.form-row textarea{width:100%;padding:9px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:0.88rem;outline:none;font-family:inherit;}
+.form-row select:focus,.form-row input:focus,.form-row textarea:focus{border-color:var(--g2);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.save-btn{background:var(--g2);color:#fff;border:none;border-radius:9px;padding:10px 26px;font-size:0.9rem;font-weight:700;cursor:pointer;margin-top:6px;}
+.save-btn:hover{background:var(--g1);}
+.notes-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-top:14px;}
+.notes-table th{background:var(--bg);padding:8px 10px;text-align:left;font-weight:700;color:var(--g1);}
+.notes-table td{padding:8px 10px;border-bottom:1px solid #eee;}
+.notes-table tr:hover td{background:#f9fef9;}
+.del-btn{background:none;border:1.5px solid #e74c3c;color:#e74c3c;border-radius:6px;padding:3px 9px;font-size:0.72rem;cursor:pointer;}
+.del-btn:hover{background:#e74c3c;color:#fff;}
+.status-ok{color:var(--g2);font-weight:700;font-size:0.78rem;}
+.ap-tabs{display:flex;gap:8px;margin-bottom:18px;}
+.ap-tab{padding:7px 18px;border:1.5px solid #ddd;border-radius:8px;background:#fff;font-size:0.82rem;cursor:pointer;font-weight:600;color:var(--gray);}
+.ap-tab.active{background:var(--g1);color:#fff;border-color:var(--g1);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--g1);color:#fff;padding:12px 20px;border-radius:10px;font-size:0.85rem;font-weight:600;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;}
+.toast.show{opacity:1;}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:500;align-items:center;justify-content:center;}
+.modal-bg.show{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:28px 24px;max-width:360px;width:90%;text-align:center;}
+.modal h2{color:var(--g1);margin-bottom:8px;font-size:1rem;}
+.modal p{color:var(--gray);font-size:0.83rem;margin-bottom:18px;}
+.modal .mbtn{background:var(--g2);color:#fff;border:none;border-radius:8px;padding:9px 22px;font-size:0.88rem;font-weight:700;cursor:pointer;margin:4px;}
+.modal .mbtn.out{background:none;border:2px solid var(--g2);color:var(--g2);}
+
+@media(max-width:500px){
+  .subjects-grid{grid-template-columns:repeat(3,1fr);}
+  .form-grid{grid-template-columns:1fr;}
+  .hero h2{font-size:1.2rem;}
+}
 </style>
 </head>
 <body>
 
-<h1>?? Free Website Hosting Guide</h1>
-<p class="subtitle">Sir Noman Iqbal Notes — Step by Step — Bilkul Aasan</p>
-
-<!-- STEP 1 -->
-<div class="step-card">
-  <div class="step-header">
-    <div class="step-num">1</div>
-    <div class="step-title">GitHub Account Banayein <span class="badge gold">FREE</span></div>
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-icon">??</div>
+      <div class="brand-text">
+        <h1>Sir Noman Iqbal Notes</h1>
+        <p>Class 9 & 10 • Sindh Board • Free Notes</p>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="badge-free">FREE</div>
+      <button class="admin-toggle" onclick="toggleAdmin()">?? Admin</button>
+    </div>
   </div>
-  <div class="step-body">
-    <b>github.com</b> par jayen aur <b>Sign Up</b> karein.<br><br>
-    Username aise rakhen: <b>nomaniqbalnotes</b> ya <b>sirnomaniqbal</b><br>
-    (Yahi aapka website address banega!)
-    <div class="tip">?? <b>Tip:</b> Gmail se sign up karein — fast aur easy hai</div>
+</header>
+
+<!-- AD TOP -->
+<div class="ad-strip"><b>[AD]</b> — Google AdSense 728?90 — Yahan Aapki Earning Hogi</div>
+
+<!-- HERO -->
+<div class="hero" id="mainContent">
+  <h2>?? Sir Noman Iqbal Notes</h2>
+  <p>Sindh Board Class 9 & 10 ke tamam subjects ke free notes — PDF format mein download karein</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="num">2</div><div class="lbl">Classes</div></div>
+    <div class="hstat"><div class="num">8</div><div class="lbl">Subjects</div></div>
+    <div class="hstat"><div class="num">128+</div><div class="lbl">Chapters</div></div>
+    <div class="hstat"><div class="num">FREE</div><div class="lbl">Download</div></div>
   </div>
 </div>
 
-<!-- STEP 2 -->
-<div class="step-card">
-  <div class="step-header">
-    <div class="step-num">2</div>
-    <div class="step-title">Website Ki File Tayyar Karein</div>
-  </div>
-  <div class="step-body">
-    Upar wali <b>Sir Noman Iqbal Notes</b> app (artifact) mein jayen.<br>
-    Top right corner mein <b>Download / Copy button</b> se HTML code copy karein.<br><br>
-    Ek notepad file banayein aur naam dein:
-    <div class="code-box">index.html</div>
-    Us mein paste karein aur save karein.
-    <div class="tip">?? <b>Notepad alternative:</b> VS Code use kar saktey hain — bilkul free</div>
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="ap-card">
+    <div class="ap-title">?? Admin Panel — Sir Noman Iqbal</div>
+    <div class="ap-tabs">
+      <button class="ap-tab active" onclick="apTab('upload',this)">?? Notes Upload</button>
+      <button class="ap-tab" onclick="apTab('manage',this)">?? Manage Notes</button>
+    </div>
+
+    <!-- UPLOAD FORM -->
+    <div id="apUpload">
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Class</label>
+          <select id="aClass" onchange="updateSubjects()">
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Subject</label>
+          <select id="aSubject" onchange="updateChapters()"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Chapter</label>
+        <select id="aChapter"></select>
+      </div>
+      <div class="form-row">
+        <label>?? PDF Link (Google Drive / Mega / Any)</label>
+        <input type="url" id="aPdfLink" placeholder="https://drive.google.com/file/d/... ya koi bhi link">
+      </div>
+      <div class="form-row">
+        <label>Notes Description (optional)</label>
+        <textarea id="aDesc" rows="2" placeholder="e.g. Short notes + MCQs + Long Questions"></textarea>
+      </div>
+      <button class="save-btn" onclick="saveNote()">?? Notes Save Karein</button>
+    </div>
+
+    <!-- MANAGE TABLE -->
+    <div id="apManage" style="display:none;">
+      <table class="notes-table">
+        <thead><tr><th>Class</th><th>Subject</th><th>Chapter</th><th>Link</th><th>Action</th></tr></thead>
+        <tbody id="notesTableBody"></tbody>
+      </table>
+      <p id="noNotesMsg" style="color:var(--gray);font-size:0.82rem;margin-top:10px;display:none;">Abhi koi notes nahi hain. Upload tab se add karein.</p>
+    </div>
   </div>
 </div>
 
-<!-- STEP 3 -->
-<div class="step-card">
-  <div class="step-header">
-    <div class="step-num">3</div>
-    <div class="step-title">GitHub Repository Banayein</div>
-  </div>
-  <div class="step-body">
-    GitHub mein login karein.<br>
-    <b>New Repository</b> button dabayein.<br><br>
-    Repository ka naam <b>bilkul aise</b> rakhein:
-    <div class="code-box">nomaniqbalnotes.github.io</div>
-    <b>Public</b> select karein aur <b>Create Repository</b> dabayein.
-    <div class="tip">?? <b>Zaroori:</b> Repository ka naam aur aapka username match karna chahiye — tabhi website live hogi</div>
+<!-- CLASS TABS -->
+<div class="tabs-wrap" id="studentArea">
+  <div class="tabs">
+    <button class="tab active" onclick="setClass(9,this)">?? Class 9</button>
+    <button class="tab" onclick="setClass(10,this)">?? Class 10 (Matric)</button>
   </div>
 </div>
 
-<!-- STEP 4 -->
-<div class="step-card">
-  <div class="step-header">
-    <div class="step-num">4</div>
-    <div class="step-title">index.html File Upload Karein</div>
+<div class="section-head" id="subjectTitle">?? Class 9 — Subject Chunein</div>
+<div class="subjects-grid" id="subjectsGrid"></div>
+
+<div class="ad-mid">
+  <div class="ad-box">[AD] — Google AdSense 300?250 Rectangle — Extra Earning</div>
+</div>
+
+<!-- CHAPTERS -->
+<div class="chap-panel" id="chapPanel">
+  <div class="chap-head">
+    <button class="back-btn" onclick="goBack()">< Wapas</button>
+    <span class="chap-title" id="chapTitle"></span>
   </div>
-  <div class="step-body">
-    Repository mein jayen.<br>
-    <b>"uploading an existing file"</b> link dabayein.<br><br>
-    Apni <b>index.html</b> file drag & drop karein ya choose karein.<br>
-    Neeche <b>"Commit changes"</b> button dabayein.
-    <div class="img-placeholder">?? index.html > GitHub Repository > Upload > Commit</div>
+  <div class="chap-list" id="chapList"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>?? <strong>Sir Noman Iqbal Notes</strong> — Class 9 & 10 Sindh Board</p>
+  <p style="margin-top:6px;">Tamam Notes Bilkul Free • Sindh Board Students Ke Liye ??</p>
+</footer>
+
+<!-- DOWNLOAD MODAL -->
+<div class="modal-bg" id="dlModal">
+  <div class="modal">
+    <div style="font-size:2.5rem">??</div>
+    <h2 id="dlTitle">Chapter Notes</h2>
+    <p id="dlDesc">Notes download karne ke liye tayyar hain!</p>
+    <button class="mbtn" onclick="confirmDl()">?? Download Karein</button>
+    <button class="mbtn out" onclick="closeModal()">Baad Mein</button>
   </div>
 </div>
 
-<!-- STEP 5 -->
-<div class="step-card">
-  <div class="step-header">
-    <div class="step-num">5</div>
-    <div class="step-title">GitHub Pages On Karein</div>
-  </div>
-  <div class="step-body">
-    Repository mein <b>Settings</b> tab par click karein.<br>
-    Left menu mein <b>Pages</b> click karein.<br><br>
-    <b>Source</b> mein <b>"Deploy from a branch"</b> chunein.<br>
-    Branch: <b>main</b> > folder: <b>/ (root)</b> > <b>Save</b><br><br>
-    2-3 minute wait karein. Phir aapki website live hogi:
-    <div class="code-box">https://nomaniqbalnotes.github.io</div>
-    <div class="tip">?? <b>Mubarak ho!</b> Aapki website internet par aa gayi — bilkul free!</div>
-  </div>
-</div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
 
-<div class="section-sep">?? Google AdSense Se Earning</div>
+<script>
+const subjects = [
+  {icon:"??",name:"Physics"},
+  {icon:"??",name:"Chemistry"},
+  {icon:"??",name:"Biology"},
+  {icon:"??",name:"Mathematics"},
+  {icon:"??",name:"English"},
+  {icon:"??",name:"Urdu"},
+  {icon:"??",name:"Islamiyat"},
+  {icon:"????",name:"Pak Studies"}
+];
 
-<!-- ADSENSE -->
-<div class="step-card">
-  <div class="step-header">
-    <div class="step-num">6</div>
-    <div class="step-title">Google AdSense Apply Karein <span class="badge">Earning Start</span></div>
-  </div>
-  <div class="step-body">
-    <b>adsense.google.com</b> par jayen.<br>
-    <b>Get Started</b> > apni website ka URL daalen:<br>
-    <div class="code-box">https://nomaniqbalnotes.github.io</div>
-    Gmail se sign in karein > Application submit karein.<br><br>
-    Google review karta hai — <b>1 se 2 hafta</b> lagta hai.<br>
-    Approve hone ke baad ads automatically website par aayenge!
-    <div class="tip">?? <b>Approval ke liye:</b> Website par original content hona chahiye — aapke notes hain toh approval milna asan hai</div>
-  </div>
-</div>
+const chapters = {
+  9:{
+    "Physics":["Ch 1: Physical Quantities & Measurement","Ch 2: Kinematics","Ch 3: Dynamics","Ch 4: Turning Effect of Forces","Ch 5: Gravitation","Ch 6: Work & Energy","Ch 7: Properties of Matter","Ch 8: Thermal Properties"],
+    "Chemistry":["Ch 1: Introduction to Chemistry","Ch 2: Structure of Atom","Ch 3: Periodic Table","Ch 4: Chemical Bonding","Ch 5: Physical States of Matter","Ch 6: Solutions","Ch 7: Electrochemistry","Ch 8: Chemical Reactions"],
+    "Biology":["Ch 1: Introduction to Biology","Ch 2: Cell Biology","Ch 3: Biodiversity","Ch 4: Cell Cycle","Ch 5: Enzymes","Ch 6: Bioenergetics","Ch 7: Nutrition","Ch 8: Transport"],
+    "Mathematics":["Ch 1: Real Numbers","Ch 2: Logarithms","Ch 3: Algebraic Expressions","Ch 4: Factorization","Ch 5: Linear Equations","Ch 6: Quadratic Equations","Ch 7: Sets","Ch 8: Ratio & Proportion"],
+    "English":["Unit 1: Prose","Unit 2: Poetry","Unit 3: Comprehension","Unit 4: Grammar","Unit 5: Letter Writing","Unit 6: Essays","Unit 7: Pair of Words","Unit 8: Vocabulary"],
+    "Urdu":["??? 1: ???","??? 2: ?????","??? 3: ?????","??? 4: ?????","??? 5: ?? ?????","??? 6: ?????","??? 7: ??????","??? 8: ?????"],
+    "Islamiyat":["Ch 1: Quran & Tafseer","Ch 2: Hadith","Ch 3: Seerat un Nabi ?","Ch 4: Khulafa e Rashideen","Ch 5: Islamic Values","Ch 6: Prayer & Ibadah","Ch 7: Zakat & Fasting","Ch 8: Hajj"],
+    "Pak Studies":["Ch 1: Land & Geography","Ch 2: Climate","Ch 3: History of Pakistan","Ch 4: Culture & Heritage","Ch 5: Government & Constitution","Ch 6: Economy","Ch 7: Foreign Policy","Ch 8: Natural Resources"]
+  },
+  10:{
+    "Physics":["Ch 1: Simple Harmonic Motion","Ch 2: Sound","Ch 3: Geometrical Optics","Ch 4: Electrostatics","Ch 5: Current Electricity","Ch 6: Electromagnetism","Ch 7: Electronics","Ch 8: Nuclear Physics"],
+    "Chemistry":["Ch 1: Chemical Equilibrium","Ch 2: Acid Base & Salts","Ch 3: Organic Chemistry","Ch 4: Hydrocarbons","Ch 5: Biochemistry","Ch 6: Atmosphere","Ch 7: Water","Ch 8: Chemical Industry"],
+    "Biology":["Ch 1: Gaseous Exchange","Ch 2: Homeostasis","Ch 3: Coordination & Control","Ch 4: Support & Movement","Ch 5: Reproduction","Ch 6: Heredity","Ch 7: Man & Environment","Ch 8: Biotechnology"],
+    "Mathematics":["Ch 1: Quadratic Equations","Ch 2: Theory of Quadratic Eq.","Ch 3: Variations","Ch 4: Partial Fractions","Ch 5: Sets & Functions","Ch 6: Basic Statistics","Ch 7: Trigonometry","Ch 8: Projection of Side"],
+    "English":["Unit 1: Prose","Unit 2: Poetry","Unit 3: Comprehension","Unit 4: Grammar","Unit 5: Letter Writing","Unit 6: Essays","Unit 7: Pair of Words","Unit 8: Vocabulary"],
+    "Urdu":["??? 1: ???","??? 2: ?????","??? 3: ?????","??? 4: ?????","??? 5: ?? ?????","??? 6: ?????","??? 7: ??????","??? 8: ?????"],
+    "Islamiyat":["Ch 1: Quran","Ch 2: Hadith","Ch 3: Seerat","Ch 4: Islamic History","Ch 5: Muslim Scientists","Ch 6: Islamic Ethics","Ch 7: Social Issues","Ch 8: Pakistan & Islam"],
+    "Pak Studies":["Ch 1: Pakistan's Ideology","Ch 2: Movement for Pakistan","Ch 3: Constitutional Development","Ch 4: Economic Development","Ch 5: Agriculture & Industry","Ch 6: Foreign Relations","Ch 7: Social Development","Ch 8: Defense & Security"]
+  }
+};
 
-<!-- STEP 7 - PDF -->
-<div class="step-card">
-  <div class="step-header">
-    <div class="step-num">7</div>
-    <div class="step-title">PDF Notes Kaise Upload Karein</div>
-  </div>
-  <div class="step-body">
-    <b>Google Drive</b> par PDF upload karein (free 15GB milta hai).<br><br>
-    File par right-click > <b>Share</b> > <b>"Anyone with link"</b> on karein.<br>
-    <b>Copy link</b> karein.<br><br>
-    Website ke <b>Admin Panel</b> mein jayen > Subject, Chapter chunein > Link paste karein > Save!<br><br>
-    Students ko foran download button nazar aayega. ?
-    <div class="tip">?? <b>Alternative:</b> Mega.nz bhi use kar saktey hain — 50GB free storage milti hai</div>
-  </div>
-</div>
+let curClass=9, curSubjectIdx=null, curDlLink='', curChapterName='';
+let notes = JSON.parse(localStorage.getItem('sirNomanNotes')||'[]');
+let adminVisible=false;
 
-<!-- EARNINGS ESTIMATE -->
-<div class="section-sep">?? Earning Ka Andaza</div>
-<div class="earnings-card">
-  <h2>?? Monthly Earning Estimate (AdSense)</h2>
-  <div class="earn-row"><span>500 visitors/day</span><span class="amount">~Rs. 3,000–6,000/month</span></div>
-  <div class="earn-row"><span>1,000 visitors/day</span><span class="amount">~Rs. 8,000–15,000/month</span></div>
-  <div class="earn-row"><span>5,000 visitors/day</span><span class="amount">~Rs. 40,000–80,000/month</span></div>
-  <div style="font-size:0.75rem;opacity:0.75;margin-top:10px;">* Earning visitors, clicks, aur season par depend karti hai. Exam season mein zyada hoti hai.</div>
-</div>
+// ---- RENDER SUBJECTS ----
+function renderSubjects(){
+  const g=document.getElementById('subjectsGrid');
+  g.innerHTML='';
+  subjects.forEach((s,i)=>{
+    const ch=chapters[curClass][s.name]||[];
+    const d=document.createElement('div');
+    d.className='scard';
+    d.innerHTML=`<div class="icon">${s.icon}</div><div class="sname">${s.name}</div><div class="scount">${ch.length} Chapters</div>`;
+    d.onclick=()=>showChapters(i,d);
+    g.appendChild(d);
+  });
+}
 
-<!-- PROMOTION TIPS -->
-<div class="step-card">
-  <div class="step-header">
-    <div class="step-num">8</div>
-    <div class="step-title">Website Promote Kaise Karein — Free</div>
-  </div>
-  <div class="step-body">
-    <b>WhatsApp Groups:</b> Class 9 & 10 ke students ke groups mein link share karein<br><br>
-    <b>Facebook:</b> "Sindh Board Students" groups mein post karein<br><br>
-    <b>YouTube:</b> Short video banayein — "Free Notes for Sindh Board" — link bio mein<br><br>
-    <b>Google:</b> Website ka naam Google par search hone ke liye — notes original rakhein
-    <div class="tip">?? <b>Sabse acha tarika:</b> Exam season (Feb–March, Sep–Oct) mein promote karein — traffic 10x badh jata hai!</div>
-  </div>
-</div>
+function setClass(cls,btn){
+  curClass=cls;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('subjectTitle').textContent=`?? Class ${cls} — Subject Chunein`;
+  document.getElementById('chapPanel').classList.remove('show');
+  renderSubjects();
+}
 
-<div class="final-box">
-  <h2>?? Aap Bilkul Ready Hain!</h2>
-  <p>Website: <a>nomaniqbalnotes.github.io</a><br>
-  Cost: Rs. 0 • Hosting: Free • Earning: AdSense<br><br>
-  Koi bhi masla ho toh poochein — main hoon! ?</p>
-</div>
+// ---- SHOW CHAPTERS ----
+function showChapters(idx,card){
+  document.querySelectorAll('.scard').forEach(c=>c.classList.remove('active'));
+  card.classList.add('active');
+  curSubjectIdx=idx;
+  const subj=subjects[idx];
+  const chs=chapters[curClass][subj.name]||[];
+  document.getElementById('chapTitle').textContent=`${subj.icon} ${subj.name} — Chapters`;
+  const list=document.getElementById('chapList');
+  list.innerHTML='';
+  chs.forEach(ch=>{
+    const noteEntry=notes.find(n=>n.cls==curClass && n.subject==subj.name && n.chapter==ch);
+    const item=document.createElement('div');
+    item.className='chap-item';
+    item.innerHTML=`
+      <div class="chap-info">
+        <h3>${ch}</h3>
+        <p>${noteEntry ? '? '+(noteEntry.desc||'PDF Available — Sir Noman Iqbal') : '?? Jald Aayega — Sir upload karenge'}</p>
+      </div>
+      ${noteEntry
+        ? `<button class="dl-btn" onclick="openDl('${ch}','${encodeURIComponent(noteEntry.link)}')">?? Download</button>`
+        : `<span class="soon">Coming Soon</span>`
+      }
+    `;
+    list.appendChild(item);
+  });
+  document.getElementById('chapPanel').classList.add('show');
+  setTimeout(()=>document.getElementById('chapPanel').scrollIntoView({behavior:'smooth'}),100);
+}
 
+function goBack(){
+  document.getElementById('chapPanel').classList.remove('show');
+  document.querySelectorAll('.scard').forEach(c=>c.classList.remove('active'));
+}
+
+// ---- DOWNLOAD MODAL ----
+function openDl(ch,link){
+  curDlLink=decodeURIComponent(link);
+  curChapterName=ch;
+  document.getElementById('dlTitle').textContent=ch;
+  document.getElementById('dlDesc').textContent=`"${ch}" ke notes tayyar hain. Download karein!`;
+  document.getElementById('dlModal').classList.add('show');
+}
+function closeModal(){document.getElementById('dlModal').classList.remove('show');}
+function confirmDl(){
+  closeModal();
+  if(curDlLink) window.open(curDlLink,'_blank');
+  showToast('? Notes download ho raha hai!');
+}
+
+// ---- ADMIN PANEL ----
+function toggleAdmin(){
+  adminVisible=!adminVisible;
+  document.getElementById('adminPanel').classList.toggle('show',adminVisible);
+  document.getElementById('studentArea').style.display=adminVisible?'none':'block';
+  document.getElementById('subjectTitle').style.display=adminVisible?'none':'block';
+  document.getElementById('subjectsGrid').style.display=adminVisible?'none':'grid';
+  document.getElementById('chapPanel').classList.remove('show');
+  if(adminVisible){updateSubjects();renderNotesTable();}
+}
+
+function apTab(t,btn){
+  document.querySelectorAll('.ap-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('apUpload').style.display=t==='upload'?'block':'none';
+  document.getElementById('apManage').style.display=t==='manage'?'block':'none';
+  if(t==='manage') renderNotesTable();
+}
+
+function updateSubjects(){
+  const sel=document.getElementById('aSubject');
+  sel.innerHTML=subjects.map(s=>`<option>${s.name}</option>`).join('');
+  updateChapters();
+}
+function updateChapters(){
+  const cls=document.getElementById('aClass').value;
+  const sub=document.getElementById('aSubject').value;
+  const chs=chapters[cls][sub]||[];
+  document.getElementById('aChapter').innerHTML=chs.map(c=>`<option>${c}</option>`).join('');
+}
+
+function saveNote(){
+  const cls=parseInt(document.getElementById('aClass').value);
+  const sub=document.getElementById('aSubject').value;
+  const ch=document.getElementById('aChapter').value;
+  const link=document.getElementById('aPdfLink').value.trim();
+  const desc=document.getElementById('aDesc').value.trim();
+  if(!link){showToast('?? PDF link zaroor daalein!');return;}
+  notes=notes.filter(n=>!(n.cls==cls&&n.subject==sub&&n.chapter==ch));
+  notes.push({cls,subject:sub,chapter:ch,link,desc});
+  localStorage.setItem('sirNomanNotes',JSON.stringify(notes));
+  document.getElementById('aPdfLink').value='';
+  document.getElementById('aDesc').value='';
+  showToast('? Notes save ho gaye!');
+}
+
+function renderNotesTable(){
+  const tbody=document.getElementById('notesTableBody');
+  const msg=document.getElementById('noNotesMsg');
+  tbody.innerHTML='';
+  if(!notes.length){msg.style.display='block';return;}
+  msg.style.display='none';
+  notes.forEach((n,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>Class ${n.cls}</td><td>${n.subject}</td><td style="font-size:0.75rem">${n.chapter}</td><td><a href="${n.link}" target="_blank" style="color:var(--g2);font-size:0.75rem">?? Link</a></td><td><button class="del-btn" onclick="delNote(${i})">Delete</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function delNote(i){
+  notes.splice(i,1);
+  localStorage.setItem('sirNomanNotes',JSON.stringify(notes));
+  renderNotesTable();
+  showToast('??? Note delete ho gaya');
+}
+
+// ---- TOAST ----
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// INIT
+updateSubjects();
+renderSubjects();
+</script>
 </body>
 </html>
